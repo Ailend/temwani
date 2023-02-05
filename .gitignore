@@ -1,0 +1,12 @@
+# Ignore the whole WordPress install, track only the custom plugin
+/*
+!/.gitignore
+!/README.md
+
+!/wp-content/
+/wp-content/*
+
+!/wp-content/plugins/
+/wp-content/plugins/*
+
+!/wp-content/plugins/temwani/
