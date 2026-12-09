@@ -10,7 +10,7 @@ function wpshout_save_post_investor_if_submitted()
     }
 
     // Check that the nonce was set and valid
-    if (!wp_verify_nonce($_POST['_wpnonce'], 'wps-frontend-post')) {
+    if (!wp_verify_nonce($_POST['_wpnonce'] ?? '', 'wps-frontend-post')) {
         echo 'Did not save because your form seemed to be invalid. Sorry';
         return;
     }
@@ -20,12 +20,12 @@ function wpshout_save_post_investor_if_submitted()
         echo 'Please enter a title. Titles must be at least three characters long.';
         return;
     }
-    if (strlen($_POST['content']) < 10) {
+    if (strlen($_POST['content'] ?? '') < 10) {
         echo 'Please enter content more than 10 characters in length';
         return;
     }
-    if ($_FILES['fileToUpload']['type'] == 'exe') {
-        echo 'Please enter another type file';
+    if (empty($_FILES['fileToUpload']['name'][0])) {
+        echo 'Please select a file to upload.';
         return;
     }
 

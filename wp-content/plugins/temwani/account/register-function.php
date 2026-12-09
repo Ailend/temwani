@@ -45,10 +45,10 @@ add_shortcode('register_form', 'pippin_registration_form');
 // logs a member in after submitting a form
 function pippin_login_member() {
 
-    if(isset($_POST['pippin_user_login']) && wp_verify_nonce($_POST['pippin_login_nonce'], 'pippin-login-nonce')) {
+    if(isset($_POST['pippin_user_login']) && wp_verify_nonce($_POST['pippin_login_nonce'] ?? '', 'pippin-login-nonce')) {
 
         // this returns the user ID and other info from the user name
-        $user = get_userdatabylogin($_POST['pippin_user_login']);
+        $user = get_user_by('login', $_POST['pippin_user_login']);
 
         if(!$user) {
             // if the user name doesn't exist
@@ -61,7 +61,7 @@ function pippin_login_member() {
         }
 
         // check the user's login with their password
-        if(!wp_check_password($_POST['pippin_user_pass'], $user->user_pass, $user->ID)) {
+        if($user && !wp_check_password($_POST['pippin_user_pass'] ?? '', $user->user_pass, $user->ID)) {
             // if the password is incorrect for the specified user
             pippin_errors()->add('empty_password', __('Incorrect password'));
         }
@@ -72,9 +72,9 @@ function pippin_login_member() {
         // only log the user in if there are no errors
         if(empty($errors)) {
 
-            wp_setcookie($_POST['pippin_user_login'], $_POST['pippin_user_pass'], true);
+            wp_set_auth_cookie($user->ID, true);
             wp_set_current_user($user->ID, $_POST['pippin_user_login']);
-            do_action('wp_login', $_POST['pippin_user_login']);
+            do_action('wp_login', $_POST['pippin_user_login'], $user);
 
             wp_redirect(home_url()); exit;
         }
@@ -87,19 +87,16 @@ add_action('init', 'pippin_login_member');
 
 // register a new user
 function pippin_add_new_member() {
-    if (isset( $_POST["pippin_user_login"] ) && wp_verify_nonce($_POST['pippin_register_nonce'], 'pippin-register-nonce')) {
+    if (isset( $_POST["pippin_user_login"] ) && wp_verify_nonce($_POST['pippin_register_nonce'] ?? '', 'pippin-register-nonce')) {
         $user_login		= $_POST["pippin_user_login"];
-        $user_email		= $_POST["pippin_user_email"];
-        $user_first 	= $_POST["pippin_user_first"];
-        $user_phone     = $_POST["pippin_user_phone"];
-        $user_pass		= $_POST["pippin_user_pass"];
-        $pass_confirm 	= $_POST["pippin_user_pass_confirm"];
-        $user_role_demo 	= $_POST["user_roles"];
-        $user_status = $_POST["status"];
-        $user_tac = $_POST["user_checkbox"];
-
-        // this is required for username checks
-        require_once(ABSPATH . WPINC . '/registration.php');
+        $user_email		= $_POST["pippin_user_email"] ?? '';
+        $user_first 	= $_POST["pippin_user_first"] ?? '';
+        $user_phone     = $_POST["pippin_user_phone"] ?? '';
+        $user_pass		= $_POST["pippin_user_pass"] ?? '';
+        $pass_confirm 	= $_POST["pippin_user_pass_confirm"] ?? '';
+        $user_role_demo 	= $_POST["user_roles"] ?? '';
+        $user_status = $_POST["status"] ?? '';
+        $user_tac = $_POST["user_checkbox"] ?? '';
 
         if(username_exists($user_login)) {
             // Username already registered

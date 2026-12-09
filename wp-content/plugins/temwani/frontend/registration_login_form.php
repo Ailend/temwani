@@ -10,9 +10,9 @@ function reg_login_form_shortcode() {
     else {
         echo do_shortcode( '[login_form anchor="Home"]' );
         echo '<a class="nav-link" href="'.home_url().'/password-recovery">Lost your password?</a>|<a class="nav-link" href="'.home_url().'/registration">Registration</a>';
-        if( "failed" == $_GET['login'] ){
+        if( "failed" === ($_GET['login'] ?? '') ){
             echo "<div id='login-error-message'>Please confirm your Email!!!</div>";
-        } elseif ("failed" == $_GET['pass'] ){
+        } elseif ("failed" === ($_GET['pass'] ?? '') ){
             echo "<div id='login-error-message'>You entered an incorrect password!!!</div>";
         }
     }

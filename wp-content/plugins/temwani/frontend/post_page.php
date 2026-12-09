@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 add_shortcode( 'custom_post_page_fields', 'custom_post_page_fields' );
 function custom_post_page_fields() {

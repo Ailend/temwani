@@ -14,7 +14,8 @@ function edit_post_page_fields()
         $post_field_files = get_post_meta($userFormID, 'post_files', true);
         $post_type = get_post_type( $the_post );
         $taxonomies = get_object_taxonomies( $post_type);
-        $tax_terms = get_the_terms ($userFormID, $taxonomies);
+        $tax_terms = $taxonomies ? get_the_terms($userFormID, $taxonomies[0]) : false;
+        $current_term = (is_array($tax_terms) && isset($tax_terms[0])) ? $tax_terms[0]->name : '';
 
     ?>
 
@@ -29,7 +30,7 @@ function edit_post_page_fields()
                 <label for="content">Description</label><br/>
                 <textarea id="content" tabindex="3" name="content"><?php echo get_post_field('post_content', $userFormID); ?></textarea>
             </p>
-            <select class="categories" name="category_list" value="<?php echo $tax_terms[0]->name; ?>">
+            <select class="categories" name="category_list" value="<?php echo esc_attr($current_term); ?>">
                 <?php
                 //get list categories
                 $terms = get_terms(array(
@@ -39,7 +40,7 @@ function edit_post_page_fields()
 
                 foreach ($terms as $term) {
                     ?>
-                    <option <?php if ($tax_terms[0]->name == $term->name) echo 'selected'?> value="<?php echo $term->name;?>"><?php echo $term->name;?></option>
+                    <option <?php if ($current_term === $term->name) echo 'selected'?> value="<?php echo $term->name;?>"><?php echo $term->name;?></option>
                 <?php
                     }
                 ?>
@@ -69,7 +70,7 @@ function edit_post_page_fields()
             $attachments = get_children(array(
                 'post_type' => 'attachment',
                 'posts_per_page' => -1,
-                'post_parent' => $post_field_files,
+                'post_parent' => $userFormID,
                 'exclude' => get_post_thumbnail_id()
             ));
             foreach ($attachments as $attachment_id => $attachment) {
@@ -77,12 +78,13 @@ function edit_post_page_fields()
                     $parsed = parse_url( wp_get_attachment_url( $attachment->ID ) );
                     $url = dirname( $parsed [ 'path' ] ) . '/' . rawurlencode( basename( $parsed[ 'path' ] ) );
                     ?>
-                    <form action="<?php echo site_url()?>/wp-content/plugins/temwani/account/edit-post-page-functions/delete_attachment_post_page_function.php?delete=<?php echo $attachment->ID; ?>" method="post" enctype="multipart/form-data">
+                    <form action="" method="post">
                         <a class="file_src" style="padding: 10px 0; : 100%;" href="<?php echo $url;?>" download>
                             <?php echo $attachment->post_title; ?>
                         </a></br>
-                        <input type="submit" name="delete" value="X" />
-                        <input type="hidden" name="<?php echo $attachment_id; ?>" value="X" />
+                        <input type="submit" value="X" />
+                        <input type="hidden" name="temwani_delete_attachment" value="<?php echo $attachment->ID; ?>" />
+                        <?php wp_nonce_field('temwani-delete-attachment-' . $attachment->ID); ?>
                     </form>
 
                     <?php

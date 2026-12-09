@@ -10,7 +10,7 @@ function wpshout_update_post_if_submitted()
     }
 
     // Check that the nonce was set and valid
-    if (!wp_verify_nonce($_POST['_wpnonce'], 'wps-frontend-post')) {
+    if (!wp_verify_nonce($_POST['_wpnonce'] ?? '', 'wps-frontend-post')) {
         echo 'Did not save because your form seemed to be invalid. Sorry';
         return;
     }
@@ -20,7 +20,7 @@ function wpshout_update_post_if_submitted()
         echo 'Please enter a title. Titles must be at least three characters long.';
         return;
     }
-    if (strlen($_POST['content']) < 10) {
+    if (strlen($_POST['content'] ?? '') < 10) {
         echo 'Please enter content more than 10 characters in length';
         return;
     }
@@ -65,8 +65,11 @@ function wpshout_update_post_if_submitted()
 
         // get old meta
         $postFiles = get_post_meta($userFormID, 'post_files', true);
+        if (!is_array($postFiles)) {
+            $postFiles = array();
+        }
 
-        if ($_FILES['fileToUpload']['name'][0]){
+        if (!empty($_FILES['fileToUpload']['name'][0])){
             foreach ($_FILES['fileToUpload']['name'] as $file) {
 
 

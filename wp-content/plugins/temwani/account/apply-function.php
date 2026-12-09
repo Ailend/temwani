@@ -6,7 +6,11 @@ function apply_shortcode()
 {
     global $post;
 
-    $post_id = $_GET['true'];
+    $post_id = absint($_GET['true'] ?? 0);
+    $card = $post_id ? get_post($post_id) : null;
+    if (!$card) {
+        return;
+    }
 
    if (isset ($_POST['action'])) {
 //       $current_user = wp_get_current_user();
@@ -33,9 +37,10 @@ function apply_shortcode()
     wp_mail($to, $subject, $message);
 
 
-    $author_ID = get_post($post_id, ARRAY_A);
-    $user_ID = $author_ID['post_author'];
-    $user_info = get_userdata($user_ID);
+    $user_info = get_userdata($card->post_author);
+    if (!$user_info) {
+        return;
+    }
     $user_email = $user_info->user_email;
 
 

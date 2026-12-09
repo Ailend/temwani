@@ -149,7 +149,6 @@ require_once( 'account/apply-function.php' );
 add_filter( 'single_template', 'override_single_template' );
 function override_single_template( $single_template ){
     global $post;
-    var_dump('fff');
     $file = dirname(__FILE__) .'/frontend/template-parts/single-'. $post->post_type .'.php';
 
     if( file_exists( $file ) ) $single_template = $file;

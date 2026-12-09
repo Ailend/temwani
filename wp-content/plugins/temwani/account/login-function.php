@@ -36,6 +36,9 @@ add_filter('login_errors', function ($errors) {
 
 // check user verified
 function isUserVerified($user){
+    if (is_wp_error($user)) {
+        return $user;
+    }
     $new_user_id = 1;
     update_user_meta($new_user_id, 'is_verified', true);
     $userVerified = get_user_meta($user->ID, 'is_verified', true);

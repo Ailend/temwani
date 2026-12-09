@@ -17,7 +17,7 @@ function investor_offers_page_content() {
         setup_postdata($post);
         ?>
         <li class="title"><?php echo get_the_title($post); ?></li>
-        <span class="author"><?php echo get_the_author($post); ?></span>
+        <span class="author"><?php echo get_the_author(); ?></span>
 
         <?php
         $author = get_the_author();

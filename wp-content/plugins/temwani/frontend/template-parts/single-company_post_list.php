@@ -36,7 +36,7 @@ get_header(); ?>
                 </div>
 
                 <?php
-                foreach ($post_field_files as $file){ ?>
+                foreach ((is_array($post_field_files) ? $post_field_files : array()) as $file){ ?>
                     <a class="file_src" style="padding: 10px 0; : 100%;" href="<?php echo $file['url'];?>" download>
                         <?php echo $file['name'];?>
                     </a></br>

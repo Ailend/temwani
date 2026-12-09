@@ -6,12 +6,7 @@ function pippin_change_password_form() {
     if (is_singular()) :
         $current_url = get_permalink($post->ID);
     else :
-        $pageURL = 'http';
-        if ($_SERVER["HTTPS"] == "on") $pageURL .= "s";
-        $pageURL .= "://";
-        if ($_SERVER["SERVER_PORT"] != "80") $pageURL .= $_SERVER["SERVER_NAME"].":".$_SERVER["SERVER_PORT"].$_SERVER["REQUEST_URI"];
-        else $pageURL .= $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-        $current_url = $pageURL;
+        $current_url = home_url(wp_unslash($_SERVER['REQUEST_URI'] ?? '/'));
     endif;
     $redirect = $current_url;
 

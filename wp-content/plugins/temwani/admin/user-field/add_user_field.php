@@ -2,10 +2,12 @@
 
 // Custom User Profile Fields
 function custom_user_profile_fields($user){
-    if(is_object($user))
+    $phone = $role = $status = '';
+    if (is_object($user)) {
         $phone = esc_attr( get_the_author_meta( 'phone', $user->ID ) );
-        $role = get_user_meta($user->id,'roles',true);
-        $status = get_user_meta($user->id,'status',true);
+        $role = get_user_meta($user->ID,'roles',true);
+        $status = get_user_meta($user->ID,'status',true);
+    }
     ?>
     <h3>Extra profile information</h3>
     <table class="form-table">
@@ -64,9 +66,11 @@ function save_custom_user_profile_fields($user_id){
         return false;
 
     # save my custom field
-    update_user_meta($user_id, 'phone', $_POST['phone']);
-    update_user_meta($user_id, 'roles', $_POST['roles']);
-    update_user_meta( $user_id, 'status', $_POST['status'] );
+    foreach (array('phone', 'roles', 'status') as $field) {
+        if (isset($_POST[$field])) {
+            update_user_meta($user_id, $field, sanitize_text_field(wp_unslash($_POST[$field])));
+        }
+    }
 }
 add_action('user_register', 'save_custom_user_profile_fields');
 add_action('profile_update', 'save_custom_user_profile_fields');

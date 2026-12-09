@@ -75,7 +75,7 @@ function user_list_metabox_callback( $post ) {
     <?php
     echo '<select class="users" name="user_list">';
         $admin_email = get_option('admin_email');
-        $users = get_users($user_data);
+        $users = get_users();
         foreach( $users as $user ){
           ?>
             <option <?php
@@ -90,10 +90,10 @@ function user_list_metabox_callback( $post ) {
 
         }
         echo '</select>';
-        $user_email = get_user_by('email',  $user_data);
-        $user_id = $user_email->ID;
-        $email = get_userdata($user_id);
-        echo '<span>'.$email->display_name.'</span>'
+        $selected_user = $user_data ? get_user_by('email', $user_data) : false;
+        if ($selected_user) {
+            echo '<span>' . esc_html($selected_user->display_name) . '</span>';
+        }
 
     ?>
         <script type="text/javascript">

@@ -28,7 +28,7 @@ function recovery_password_shortcode() {
         </form>
     <?php
     }
-    if ( "true" == $_GET['success'] ){
+    if ( "true" === ($_GET['success'] ?? '') ){
         echo "<div id='send-message'>Password recovery has been sent to your email !!!</div>";
     }
 }

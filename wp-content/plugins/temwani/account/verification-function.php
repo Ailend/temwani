@@ -7,7 +7,7 @@ add_filter( 'the_content', 'filter_the_content_in_the_main_loop', 1 );
 function filter_the_content_in_the_main_loop( $content ) {
 
     // get verification code
-    if ( is_page('verification-done') ) {
+    if ( is_page('verification-done') && !empty($_GET['vc']) ) {
         $user = get_users(array(
             'meta_key'     => 'verification_code',
             'meta_value'   => $_GET['vc'],
@@ -24,14 +24,18 @@ function filter_the_content_in_the_main_loop( $content ) {
     // reset-new-password
     if ( is_page('reset-new-password') ) {
 
-        if (isset($_GET['vc']) && isset($_GET['uid'])){
+        $user_id = absint($_GET['uid'] ?? 0);
+        $code = (string) ($_GET['vc'] ?? '');
+        $stored_code = $user_id ? (string) get_user_meta($user_id, 'verification_code', true) : '';
 
-                if (isset( $_POST['uid'])) {
-                    $userID = $_POST['uid'];
+        if ($code !== '' && $stored_code !== '' && hash_equals($stored_code, $code)){
+
+                if (isset( $_POST['pass'])) {
+                    $userID = $user_id;
                     $pass = $_POST['pass'];
-                    $pass_conf = $_POST['pass_conf'];
+                    $pass_conf = $_POST['pass_conf'] ?? '';
 
-                    if($pass == $pass_conf){
+                    if($pass !== '' && $pass == $pass_conf){
                         wp_set_password($pass, $userID);
                         echo 'Password has been changed!';
                     } else {
@@ -39,13 +43,11 @@ function filter_the_content_in_the_main_loop( $content ) {
                     }
                 }
 
-            $user_id = $_GET['uid'];
             $content .= '
             <form action="" method="post">
                 <fieldset>
                 <div class="pass-form-text">
                     <p class="entry-title">Enter new password!!!</p>	</div>
-                    <input type="hidden" name="uid" value="'. $user_id .'">
                         <p>
                             <label for="password">Password</label>
                             <input name="pass" id="password" class="required" type="password"/>
