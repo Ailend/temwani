@@ -52,7 +52,7 @@ function user_list_metabox() {
     );
     add_meta_box(
         'user_list_metabox',
-        __( 'Course Price', 'kvkoolitus'),
+        __( 'Users Data', 'kvkoolitus'),
         'user_list_metabox_callback',
         'company_post_list',
         'normal',
@@ -133,5 +133,58 @@ function user_list_save_meta( $post_id ) {
 
 }
 add_action('save_post', 'user_list_save_meta');
+
+
+// Card fields (meta key => label and unit)
+function temwani_card_fields() {
+    return array(
+        'mit'       => array('label' => 'Minimum Investment Threshold', 'unit' => '$'),
+        'po'        => array('label' => 'PO', 'unit' => '%'),
+        'quotation' => array('label' => 'Quotation', 'unit' => '$'),
+    );
+}
+
+// Save card fields from a request array
+function temwani_save_card_fields($post_id, $source) {
+    foreach (array_keys(temwani_card_fields()) as $key) {
+        if (isset($source[$key])) {
+            update_post_meta($post_id, $key, sanitize_text_field(wp_unslash($source[$key])));
+        }
+    }
+}
+
+//Meta Box Card Details
+function card_details_metabox() {
+    add_meta_box('card_details_metabox', 'Card Details', 'card_details_metabox_callback', array('investor_post_list', 'company_post_list'), 'normal', 'high');
+}
+add_action('add_meta_boxes', 'card_details_metabox');
+
+function card_details_metabox_callback($post) {
+    wp_nonce_field('card_details_metabox_nonce', 'card_details_nonce');
+    echo '<table class="form-table" role="presentation">';
+    foreach (temwani_card_fields() as $key => $field) {
+        ?>
+        <tr>
+            <th scope="row"><label for="card-<?php echo esc_attr($key); ?>"><?php echo esc_html($field['label']); ?></label></th>
+            <td>
+                <input type="number" min="0.001" step="0.001" id="card-<?php echo esc_attr($key); ?>" name="<?php echo esc_attr($key); ?>" value="<?php echo esc_attr(get_post_meta($post->ID, $key, true)); ?>" />
+                <?php echo esc_html($field['unit']); ?>
+            </td>
+        </tr>
+        <?php
+    }
+    echo '</table>';
+}
+
+function card_details_save_meta($post_id) {
+    if (!isset($_POST['card_details_nonce']) || !wp_verify_nonce($_POST['card_details_nonce'], 'card_details_metabox_nonce'))
+        return;
+
+    if (!current_user_can('edit_post', $post_id))
+        return;
+
+    temwani_save_card_fields($post_id, $_POST);
+}
+add_action('save_post', 'card_details_save_meta');
 
 

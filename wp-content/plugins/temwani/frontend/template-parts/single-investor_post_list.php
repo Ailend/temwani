@@ -10,9 +10,9 @@ get_header(); ?>
                 global $post;
 
                 $userFormID = get_the_ID();
-                $post_field_mit = get_field( "mit", $userFormID );
-                $post_field_po = get_field( "po", $userFormID );
-                $post_field_quotation = get_field( "quotation", $userFormID );
+                $post_field_mit = get_post_meta( $userFormID, "mit", true );
+                $post_field_po = get_post_meta( $userFormID, "po", true );
+                $post_field_quotation = get_post_meta( $userFormID, "quotation", true );
                 $post_field_files = get_post_meta($userFormID, 'post_files', true);
                 $author_ID = $post->post_author;
                 $author_name = get_the_author_meta('user_nicename', $author_ID);

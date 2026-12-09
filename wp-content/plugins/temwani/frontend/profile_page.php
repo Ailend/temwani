@@ -17,24 +17,16 @@ function profile_page_shortcode($user) {
    ?>
    <br>
    <tr>
-        <!-- get file mandate -->
+       <!-- documents from the plugin settings -->
+       <?php foreach (temwani_documents() as $option => $label) : ?>
        <td>
            <?php
-           $file = get_field('mandate', 149);
-           if( $file ):
-               $url = wp_get_attachment_url( $file ); ?>
-               <a href="<?php echo esc_html($url); ?>" >Mandate</a>
+           $url = temwani_document_url($option);
+           if( $url ): ?>
+               <a href="<?php echo esc_url($url); ?>" ><?php echo esc_html($label); ?></a>
            <?php endif; ?>
        </td>
-       <!-- get file nda -->
-       <td>
-           <?php
-           $file = get_field('nda', 149);
-           if( $file ):
-               $url = wp_get_attachment_url( $file ); ?>
-               <a href="<?php echo esc_html($url); ?>" >NDA</a>
-           <?php endif; ?>
-       </td>
+       <?php endforeach; ?>
    </tr>
    <div class="container" style="margin-top: 70px; display: flex; flex-direction: column;">
        <div class="status">
@@ -62,7 +54,7 @@ function profile_page_shortcode($user) {
    </div>
    <div class="avatar">
         <?php
-            echo do_shortcode('[avatar_upload]');
+            echo temwani_avatar_upload_form();
         ?>
    </div>
     <?php

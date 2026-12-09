@@ -3,7 +3,6 @@
 function wpshout_save_post_investor_if_submitted()
 
 {
-    global $meta_boxes;
     // Stop running function if form wasn't submitted
     if (!isset($_POST['title'])) {
         return;
@@ -40,17 +39,7 @@ function wpshout_save_post_investor_if_submitted()
     $newPost = wp_insert_post($post);
     wp_set_post_terms($newPost, $_POST['category_list'], 'categories_investor');
 
-    $field_key_mit = "mit";
-    $value_mit = $_POST['mit'];
-    update_field( $field_key_mit, $value_mit, $newPost );
-
-    $field_key_po = "po";
-    $value_po = $_POST['po'];
-    update_field( $field_key_po, $value_po, $newPost );
-
-    $field_key_quotation = "quotation";
-    $value_quotation = $_POST['quotation'];
-    update_field( $field_key_quotation, $value_quotation, $newPost );
+    temwani_save_card_fields($newPost, $_POST);
 
 
     $y = 0;

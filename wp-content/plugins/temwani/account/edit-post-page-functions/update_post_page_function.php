@@ -3,7 +3,6 @@
 function wpshout_update_post_if_submitted()
 
 {
-    global $meta_boxes;
 
     if (!isset($_POST['title'])) {
         return;
@@ -46,17 +45,7 @@ function wpshout_update_post_if_submitted()
         wp_update_post($data);
 
 
-        $field_key_mit = "mit";
-        $value_mit = $_POST['mit'];
-        update_field( $field_key_mit, $value_mit, $userFormID );
-
-        $field_key_po = "po";
-        $value_po = $_POST['po'];
-        update_field( $field_key_po, $value_po, $userFormID );
-
-        $field_key_quotation = "quotation";
-        $value_quotation = $_POST['quotation'];
-        update_field( $field_key_quotation, $value_quotation, $userFormID );
+        temwani_save_card_fields($userFormID, $_POST);
 
 
 

@@ -4,41 +4,55 @@ A custom WordPress plugin for a closed platform that connects **investors** and 
 
 Users register as an Investor or a Company, confirm their email and wait for an administrator to approve their profile. Approved users publish offer cards. Users with the other role can browse the cards and apply to them, and the administrator decides who gets access to a card's full details.
 
-The plugin is located at [`wp-content/plugins/temwani`](wp-content/plugins/temwani).
+The plugin is located at [`wp-content/plugins/temwani`](wp-content/plugins/temwani). It does not depend on any other plugin.
 
 ## Features
 
 - **User roles.** Adds the `investor` and `company` roles, plus the profile fields `phone`, `roles` and `status` (Pending / Approved / NoApproved). Users are emailed when their status changes.
-- **Front-end account.** Registration with email verification, login, password recovery, password change and a profile page. Non-admin users cannot open `/wp-admin`.
-- **Offer cards.** Adds the `investor_post_list` and `company_post_list` post types, each with its own category taxonomy. A card has these ACF fields:
+- **Front-end account.** Registration with email verification, login, password recovery, password change, a profile page and avatar upload. Non-admin users cannot open `/wp-admin`.
+- **Offer cards.** Adds the `investor_post_list` and `company_post_list` post types, each with its own category taxonomy. A card has three fields, which can be edited in the **Card Details** box in the admin:
   - `mit`: Minimum Investment Threshold, in $
   - `po`: in %
   - `quotation`: in $
 
   Files can be attached to a card. A card is created or edited from the front end as a draft, and the administrator publishes it.
-- **Apply flow.** On the Investor Offers and Company Offers pages, users with the other role can apply to a card. Applying emails the administrator and the card's author. The administrator grants access to a card through the "Users Data" meta box.
+- **Apply flow.** On the Investor Offers and Company Offers pages, users with the other role can apply to a card. Applying emails the administrator and the card's author. The administrator grants access to a card through the **Users Data** box.
 - **Admin pages.**
-  - A Temwani page that checks the required plugins are active
-  - A Temwani Users page that lists all investors and companies with their statuses
+  - **Temwani** — settings for the Mandate and NDA documents shown on every profile page
+  - **Temwani Users** — lists all investors and companies with their statuses
   - On the first admin visit, the plugin creates every front-end page it needs, each holding the right shortcode.
 
 ## Requirements
 
-The plugin bundles these and installs them with TGM Plugin Activation (`plugins/`):
-
-- Advanced Custom Fields
-- Meta Box
-- WP Mail SMTP
-- WP User Avatar
-
-The ACF field groups are in `data/acf-export-2020-09-11.json`. Import them in **Custom Fields → Tools**.
+- WordPress 6.0 or later
+- PHP 8.0 or later (tested on PHP 8.3)
+- Pretty permalinks
+- An SMTP plugin is recommended, because the whole flow relies on email (verification, password reset, notifications). Any plugin that hooks into `wp_mail()` works.
 
 ## Installation
 
 1. Copy `wp-content/plugins/temwani` into your site's `wp-content/plugins/` folder.
-2. Activate **Temwani plugin**, then install and activate the required plugins when prompted.
-3. Import the ACF field groups.
-4. Turn on **Settings → General → Anyone can register**.
+2. Activate **Temwani plugin**. Activation turns on user registration and refreshes the permalinks for the card post types.
+3. Open the admin once, so the front-end pages are created.
+4. Select the Mandate and NDA files in **Temwani** settings.
+
+### Nginx
+
+WordPress needs the usual front controller rule:
+
+```nginx
+location / {
+    try_files $uri $uri/ /index.php?$args;
+}
+```
+
+## Upgrading from 1.x
+
+Version 2.0 no longer needs Advanced Custom Fields, Meta Box, WP User Avatar or WP Mail SMTP. Existing data keeps working without changes:
+
+- card fields are read from the same post meta;
+- the Mandate and NDA files move from the Global Settings post to the plugin settings on the first admin visit;
+- avatars uploaded with WP User Avatar are still shown.
 
 ## License
 

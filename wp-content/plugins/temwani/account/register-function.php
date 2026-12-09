@@ -145,7 +145,7 @@ function pippin_add_new_member() {
                     'user_email'		=> $user_email,
                     'first_name'		=> $user_first,
                     'user_registered'	=> date('Y-m-d H:i:s'),
-                    'roles' => $user_role_demo,
+                    'role' => in_array(strtolower($user_role_demo), array('investor', 'company'), true) ? strtolower($user_role_demo) : get_option('default_role'),
                     'phone' => $user_phone,
                     'status' => $user_status
                 )

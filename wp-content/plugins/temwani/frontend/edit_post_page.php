@@ -8,9 +8,9 @@ function edit_post_page_fields()
     if (!empty($_GET["id"])) {
         $userFormID = $_GET["id"];
         $the_post = get_post( $userFormID );
-        $post_field_mit = get_field( "mit", $userFormID );
-        $post_field_po = get_field( "po", $userFormID );
-        $post_field_quotation = get_field( "quotation", $userFormID );
+        $post_field_mit = get_post_meta( $userFormID, "mit", true );
+        $post_field_po = get_post_meta( $userFormID, "po", true );
+        $post_field_quotation = get_post_meta( $userFormID, "quotation", true );
         $post_field_files = get_post_meta($userFormID, 'post_files', true);
         $post_type = get_post_type( $the_post );
         $taxonomies = get_object_taxonomies( $post_type);
