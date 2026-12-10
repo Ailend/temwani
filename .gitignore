@@ -9,4 +9,7 @@
 !/wp-content/plugins/
 /wp-content/plugins/*
 
-!/wp-content/plugins/temwani/
+!/wp-content/plugins/investors-companies/
+
+# Site theme, kept out of the repository
+/wp-content/themes/investors-companies/

@@ -1,10 +1,10 @@
-# Temwani
+# Investors & Companies
 
 A custom WordPress plugin for a closed platform that connects **investors** and **companies**.
 
 Users register as an Investor or a Company, confirm their email and wait for an administrator to approve their profile. Approved users publish offer cards. Users with the other role can browse the cards and apply to them, and the administrator decides who gets access to a card's full details.
 
-The plugin is located at [`wp-content/plugins/temwani`](wp-content/plugins/temwani). It does not depend on any other plugin.
+The plugin is located at [`wp-content/plugins/investors-companies`](wp-content/plugins/investors-companies). It does not depend on any other plugin.
 
 ## Features
 
@@ -16,10 +16,10 @@ The plugin is located at [`wp-content/plugins/temwani`](wp-content/plugins/temwa
   - `quotation`: in $
 
   Files can be attached to a card. A card is created or edited from the front end as a draft, and the administrator publishes it.
-- **Apply flow.** On the Investor Offers and Company Offers pages, users with the other role can apply to a card. Applying emails the administrator and the card's author. The administrator grants access to a card through the **Users Data** box.
+- **Apply flow.** On the Investor Offers and Company Offers pages, users with the other role can apply to a card. Applying emails the administrator and the card's author. The **Applications** box on the card edit screen lists everyone who applied; the administrator ticks the users who get access to the card's full details.
 - **Admin pages.**
-  - **Temwani** — settings for the Mandate and NDA documents shown on every profile page
-  - **Temwani Users** — lists all investors and companies with their statuses
+  - **<Site name>** — settings for the Mandate and NDA documents shown on every profile page
+  - **<Site name> Users** — lists all investors and companies with their statuses
   - On the first admin visit, the plugin creates every front-end page it needs, each holding the right shortcode.
 
 ## Requirements
@@ -31,10 +31,10 @@ The plugin is located at [`wp-content/plugins/temwani`](wp-content/plugins/temwa
 
 ## Installation
 
-1. Copy `wp-content/plugins/temwani` into your site's `wp-content/plugins/` folder.
-2. Activate **Temwani plugin**. Activation turns on user registration and refreshes the permalinks for the card post types.
+1. Copy `wp-content/plugins/investors-companies` into your site's `wp-content/plugins/` folder.
+2. Activate **Investors & Companies**. Activation turns on user registration and refreshes the permalinks for the card post types.
 3. Open the admin once, so the front-end pages are created.
-4. Select the Mandate and NDA files in **Temwani** settings.
+4. Select the Mandate and NDA files in the **<Site name>** settings page.
 
 ### Nginx
 
