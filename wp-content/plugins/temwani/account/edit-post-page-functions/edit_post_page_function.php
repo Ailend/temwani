@@ -1,5 +1,6 @@
 <?php
 
+// Card edit form shortcode, available only to the card author
 function edit_post_page_function() {
     global $wp_query;
     $current_user = get_current_user_id();
@@ -17,6 +18,3 @@ function edit_post_page_function() {
     }
 }
 add_shortcode('edit_post_page_link', 'edit_post_page_function');
-
-
-

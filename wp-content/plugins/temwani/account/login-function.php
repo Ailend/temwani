@@ -1,6 +1,6 @@
 <?php
 
-// login form function
+// Login form shortcode
 function pippin_login_form_shortcode() {
     $currentUserID = get_current_user_id();
     $is_verified = get_user_meta($currentUserID, 'is_verified');
@@ -28,31 +28,25 @@ function pippin_login_form_shortcode() {
 }
 add_shortcode('login_form', 'pippin_login_form_shortcode');
 
+// Show login errors on the account page
 add_filter('login_errors', function ($errors) {
     $login_page  = home_url('/account/');
     wp_redirect($login_page . "?pass=failed");
     return $errors;
 });
 
-// check user verified
+// Allow login only for users who confirmed their email; administrators are always allowed
 function isUserVerified($user){
-    if (is_wp_error($user)) {
+    if (is_wp_error($user) || user_can($user, 'manage_options')) {
         return $user;
     }
-    $new_user_id = 1;
-    update_user_meta($new_user_id, 'is_verified', true);
     $userVerified = get_user_meta($user->ID, 'is_verified', true);
 
-    // for testing $userStatus = true;
-    $login_page  = home_url('/account/');
     if($userVerified == false){
-        wp_redirect($login_page . "?login=failed");
+        wp_redirect(home_url('/account/') . "?login=failed");
         exit;
     }
     return $user;
 }
 
 add_filter('wp_authenticate_user', 'isUserVerified');
-
-
-

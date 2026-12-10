@@ -1,17 +1,16 @@
 <?php
 
+// Card edit form with the attached files
 add_shortcode( 'edit_post_page_fields', 'edit_post_page_fields' );
 
 function edit_post_page_fields()
 {
-
     if (!empty($_GET["id"])) {
         $userFormID = $_GET["id"];
         $the_post = get_post( $userFormID );
         $post_field_mit = get_post_meta( $userFormID, "mit", true );
         $post_field_po = get_post_meta( $userFormID, "po", true );
         $post_field_quotation = get_post_meta( $userFormID, "quotation", true );
-        $post_field_files = get_post_meta($userFormID, 'post_files', true);
         $post_type = get_post_type( $the_post );
         $taxonomies = get_object_taxonomies( $post_type);
         $tax_terms = $taxonomies ? get_the_terms($userFormID, $taxonomies[0]) : false;
@@ -19,7 +18,6 @@ function edit_post_page_fields()
 
     ?>
 
-    <!-- edit Post Form -->
     <div id="postbox">
         <form id="new_post" name="new_post" class="edit_post" method="post" enctype="multipart/form-data">
             <p>
@@ -32,7 +30,6 @@ function edit_post_page_fields()
             </p>
             <select class="categories" name="category_list" value="<?php echo esc_attr($current_term); ?>">
                 <?php
-                //get list categories
                 $terms = get_terms(array(
                     'taxonomy' => $taxonomies,
                     'hide_empty' => false,
@@ -108,41 +105,4 @@ function edit_post_page_fields()
         }
 
     }
-    ?>
-    <script type="text/javascript">
-        // select categories
-        let select = document.querySelector('.categories');
-        let options = document.querySelectorAll('option')
-
-        options[0].setAttribute("name", "category_list")
-
-        select.addEventListener("change", () => {
-            for (let i = 0; i < options.length; i++) {
-                options[i].removeAttribute("name")
-            }
-
-            for (let i = 0; i < options.length; i++) {
-                if (select.value === options[i].value) {
-                    options[i].setAttribute("name", "category_list")
-                }
-            }
-        })
-        console.log(options);
-
-        // jQuery(document).ready(function () {
-        //     if(jQuery('form').hasClass('edit_post')){
-        //         jQuery('a.file_src').each(function () {
-        //             let style = 'style="position: absolute;\n' +
-        //                 'right: 0;\n' +
-        //                 'cursor: pointer;\n'+
-        //                 'background: transparent;\n' +
-        //                 'color: #000;\n' +
-        //                 'padding: 0;\n' +
-        //                 'margin: 0;"';
-        //             jQuery(this).parent().append('<input type="submit" '+ style +' value="X" >');
-        //         });
-        //     }
-        // });
-    </script>
-
-<?php }
+}

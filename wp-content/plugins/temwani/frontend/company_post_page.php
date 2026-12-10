@@ -1,6 +1,6 @@
 <?php
 
-// list company posts
+// Published company cards with edit or apply actions
 function company_offers_page_content() {
     $current_user = wp_get_current_user();
 
@@ -23,8 +23,7 @@ function company_offers_page_content() {
            $author = get_the_author();
            if ($current_user->display_name ==  $author) {
                echo '<a href="'.home_url('edit-post'). '?id='.$post->ID.'" class="edit" data-postid="'.$post->ID.'">Edit</a>';
-           } elseif(current_user_can('investor'))  { ?>
-               <?php
+           } elseif(current_user_can('investor'))  {
                $true_apply = get_user_meta($post->ID, 'true_apply', true);
                $access = get_post_meta($post->ID, 'user_access', true);
                if ($true_apply != true){
@@ -40,10 +39,6 @@ function company_offers_page_content() {
          }
     }
     echo '</div>';
-    ?>
-
-    <?php
     wp_reset_postdata();
-
 }
 add_shortcode('company_offers_page_content', 'company_offers_page_content');

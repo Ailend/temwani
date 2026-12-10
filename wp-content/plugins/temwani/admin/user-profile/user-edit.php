@@ -1,6 +1,6 @@
 <?php
 
-//Show Personal Options
+// Hide the profile fields the platform does not use
 function true_remove_personal_options(){
     echo "\n" . '<script type="text/javascript">
 	jQuery(document).ready(function($) {
@@ -17,5 +17,3 @@ function true_remove_personal_options(){
 }
 
 add_action('admin_head', 'true_remove_personal_options');
-
-

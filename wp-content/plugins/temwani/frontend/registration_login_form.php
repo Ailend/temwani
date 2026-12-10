@@ -1,6 +1,6 @@
 <?php
 
-// registration - login form
+// Account page: login form for guests, profile for logged-in users
 function reg_login_form_shortcode() {
     if ( is_user_logged_in() ) {
         echo "<p class='authorized-mess'>You are authorized on the site!</p>";
@@ -18,6 +18,3 @@ function reg_login_form_shortcode() {
     }
 }
 add_shortcode('registration_login_form', 'reg_login_form_shortcode');
-
-
-

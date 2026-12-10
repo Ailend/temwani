@@ -1,6 +1,6 @@
 <?php
 
-//create new post link function, if user approved
+// Link to the card form and the user's cards, shown to approved users
 function create_post_page_shortcode() {
     $cur_user_id = get_current_user_id();
     $status = get_user_meta($cur_user_id,'status',true);
@@ -18,19 +18,3 @@ function create_post_page_shortcode() {
         }
 }
 add_shortcode('create_post_page', 'create_post_page_shortcode');
-
-
-
-add_action ( 'save_post_company_function', 'wpshout_save_post_if_submitted', 10, 3 );
-add_action ( 'save_post_investor_function', 'wpshout_save_post_investor_if_submitted', 10, 3 );
-
-
-
-
-
-
-
-
-
-
-

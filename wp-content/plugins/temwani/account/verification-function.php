@@ -1,12 +1,11 @@
 <?php
 
-
-
+// Email verification and password reset pages
 add_filter( 'the_content', 'filter_the_content_in_the_main_loop', 1 );
 
 function filter_the_content_in_the_main_loop( $content ) {
 
-    // get verification code
+    // Mark the user as verified by the code from the email
     if ( is_page('verification-done') && !empty($_GET['vc']) ) {
         $user = get_users(array(
             'meta_key'     => 'verification_code',
@@ -21,7 +20,7 @@ function filter_the_content_in_the_main_loop( $content ) {
 
     }
 
-    // reset-new-password
+    // Password reset form opened from the recovery email
     if ( is_page('reset-new-password') ) {
 
         $user_id = absint($_GET['uid'] ?? 0);

@@ -3,13 +3,10 @@
 add_shortcode( 'custom_post_page_fields', 'custom_post_page_fields' );
 function custom_post_page_fields() {
 
-    // create a post, depending on the user's role
-    global $wp_roles;
-
+    // The form depends on the user's role
     $current_user = wp_get_current_user();
     $roles = $current_user->roles;
     $role = array_shift($roles);
-    //echo '<p>' . $role . '</p>';
     if ($role == 'investor'){
         ?>
         <div class="create_post">
@@ -27,7 +24,6 @@ function custom_post_page_fields() {
 
                     <select class="categories" name="category_list">
                         <?php
-                        //get list categories
                         $terms = get_terms(array(
                             'taxonomy' => 'categories_investor',
                             'hide_empty' => false,
@@ -89,7 +85,6 @@ function custom_post_page_fields() {
 
                     <select class="categories" name="category_list">
                         <?php
-                        //get list categories
                         $terms = get_terms(array(
                             'taxonomy' => 'categories_company',
                             'hide_empty' => false,
@@ -137,36 +132,15 @@ function custom_post_page_fields() {
     }
     ?>
     <script type="text/javascript">
-
-        // select categories
-        let select = document.querySelector('.categories');
-        let options = document.querySelectorAll('option')
-
-        options[0].setAttribute("name", "category_list")
-
-        select.addEventListener("change", () => {
-            for (let i = 0; i < options.length; i++) {
-                options[i].removeAttribute("name")
-            }
-
-            for (let i = 0; i < options.length; i++) {
-                if (select.value === options[i].value) {
-                    options[i].setAttribute("name", "category_list")
-                }
-            }
-        })
-        console.log(options);
-
+        // Clear the selected files
         let file = document.querySelector('.remove-file'),
             removeBtn = document.querySelector('.remove');
 
-        removeBtn.addEventListener('click', function () {
-            file.value = '';
-        }, false);
-
+        if (file && removeBtn) {
+            removeBtn.addEventListener('click', function () {
+                file.value = '';
+            }, false);
+        }
     </script>
 <?php
 }
-
-
-

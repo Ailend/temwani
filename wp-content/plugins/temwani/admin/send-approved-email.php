@@ -1,6 +1,6 @@
 <?php
 
-//send approved email
+// Email the user their status after the profile is updated
 function notify_me_by_email( $id, $user_id ) {
     $website = get_bloginfo('wpurl');
     $user = get_userdata( $id );

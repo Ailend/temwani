@@ -1,8 +1,7 @@
 <?php
 
-// list investor posts
+// Published investor cards with edit or apply actions
 function investor_offers_page_content() {
-
     $current_user = wp_get_current_user();
     $posts = get_posts( array(
         'posts_per_page' => -1,
@@ -24,8 +23,7 @@ function investor_offers_page_content() {
 
         if ($current_user->display_name ==  $author) {
             echo '<a href="'.home_url('edit-post'). '?id='.$post->ID.'" class="edit" data-postid="'.$post->ID.'">Edit</a>';
-        } elseif(current_user_can('company'))  { ?>
-            <?php
+        } elseif(current_user_can('company'))  {
             $true_apply = get_user_meta($post->ID, 'true_apply', true);
             $access = get_post_meta($post->ID, 'user_access', true);
                if ($true_apply != true){
@@ -41,11 +39,6 @@ function investor_offers_page_content() {
          }
     }
     echo '</div>';
-    ?>
-
-    <?php
     wp_reset_postdata();
-
-
 }
 add_shortcode('investor_offers_page_content', 'investor_offers_page_content');

@@ -1,6 +1,6 @@
 <?php
 
-// recovery_password
+// Password recovery form
 function recovery_password_shortcode() {
     if ( is_user_logged_in() ) {
         echo "<p class='authorized-mess'>You are authorized on the site!</p>";
@@ -37,7 +37,7 @@ add_shortcode('recovery_password_account', 'recovery_password_shortcode');
 
 
 
-// reset_pass
+// Email the password reset link
 function reset_pass() {
     if (isset( $_POST['user_info'])) {
         $user_info		= $_POST["user_info"];
@@ -60,6 +60,7 @@ function reset_pass() {
     }
 }
 
+// Send the password reset link to the user
 function email_template($current_user) {
     $userID = $current_user->data->ID;
     $userEmail = $current_user->data->user_email;
@@ -71,4 +72,3 @@ function email_template($current_user) {
     wp_mail($to, $subject, $message);
 }
 add_action('init', 'reset_pass');
-

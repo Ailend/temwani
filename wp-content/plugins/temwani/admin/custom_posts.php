@@ -1,6 +1,6 @@
 <?php
 
-// Create Custom Post Type Investor
+// Investor cards
 add_action('init', 'investor_post_list_init');
 function investor_post_list_init(){
     register_post_type('investor_post_list', array(
@@ -11,7 +11,7 @@ function investor_post_list_init(){
             'add_new_item'       => 'Add New',
             'edit_item'          => 'Edit',
             'new_item'           => 'New',
-            'view_item'          => 'Vies',
+            'view_item'          => 'View',
             'search_items'       => 'Search',
             'not_found'          =>  'Not Found',
             'not_found_in_trash' => 'Not found in trash',
@@ -34,7 +34,7 @@ function investor_post_list_init(){
     ) );
 }
 
-// Create Custom Post Type Company
+// Company cards
 add_action('init', 'company_post_list_init');
 function company_post_list_init(){
     register_post_type('company_post_list', array(
@@ -46,7 +46,7 @@ function company_post_list_init(){
             'add_new_item'       => 'Add New',
             'edit_item'          => 'Edit',
             'new_item'           => 'New',
-            'view_item'          => 'Vies',
+            'view_item'          => 'View',
             'search_items'       => 'Search',
             'not_found'          =>  'Not Found',
             'not_found_in_trash' => 'Not found in trash',
@@ -69,7 +69,7 @@ function company_post_list_init(){
     ) );
 }
 
-//categories company
+// Company card categories
 function categories_company_taxonomies() {
     register_taxonomy('categories_company',
         array('company_post_list'),
@@ -108,7 +108,7 @@ function categories_company_taxonomies() {
 }
 add_action( 'init', 'categories_company_taxonomies', 0 );
 
-//categories investor
+// Investor card categories
 function categories_investor_taxonomies() {
     register_taxonomy('categories_investor',
         array('investor_post_list'),
@@ -146,8 +146,3 @@ function categories_investor_taxonomies() {
     );
 }
 add_action( 'init', 'categories_investor_taxonomies', 0 );
-
-
-
-
-

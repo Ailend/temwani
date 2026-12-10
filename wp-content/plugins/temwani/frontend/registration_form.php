@@ -1,14 +1,12 @@
 <?php
 
-// registration form fields
+// Registration form markup
 function pippin_registration_form_fields() {
 
     ob_start(); ?>
     <h3 class="pippin_header"><?php _e('Register New Account'); ?></h3>
 
-    <?php
-    // show any error messages after form submission
-    pippin_show_error_messages(); ?>
+    <?php pippin_show_error_messages(); ?>
 
     <form id="pippin_registration_form" class="pippin_form" action="" method="POST">
         <fieldset>
@@ -54,33 +52,6 @@ function pippin_registration_form_fields() {
             </p>
         </fieldset>
     </form>
-
-        <script>
-            // select Role
-            var select = document.querySelector('.register-form-block');
-            var options = document.querySelectorAll('option')
-
-            options[0].setAttribute("name", "user_roles")
-
-            select.addEventListener("change", () => {
-                for (var i = 0; i < options.length; i++) {
-                    options[i].removeAttribute("name")
-                }
-
-                for (var i = 0; i < options.length; i++) {
-                    if (select.value === options[i].value) {
-                        options[i].setAttribute("name", "user_roles")
-                    }
-                }
-            })
-
-        </script>
     <?php
     return ob_get_clean();
 }
-
-
-
-
-
-

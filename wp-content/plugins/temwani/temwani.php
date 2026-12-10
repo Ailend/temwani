@@ -35,22 +35,21 @@ function temwani_maybe_flush_rewrite_rules() {
 add_action('init', 'temwani_maybe_flush_rewrite_rules', 99);
 
 
-//show deshboard
+// Keep logged-in non-admin users out of the dashboard and hide their admin bar.
+// Guests are left to WordPress, which sends them to the login screen.
 add_action( 'init', 'blockusers_init' );
 function blockusers_init() {
-    if ( is_admin() && ! current_user_can( 'administrator' ) &&
-        ! ( defined( 'DOING_AJAX' ) && DOING_AJAX ) ) {
+    if ( ! is_user_logged_in() || current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    if ( is_admin() && ! wp_doing_ajax() ) {
         wp_redirect( home_url() );
         exit;
     }
-    //show admin panel
-    if ( ! current_user_can( 'manage_options' ) ) {
-        show_admin_bar( false );
-    }
-
+    show_admin_bar( false );
 }
 
-//admin panel
+// Admin
 require_once( 'admin/add_role.php' );
 require_once( 'admin/user-list/list_user_role.php' );
 require_once( 'admin/user-field/add_user_field.php' );
@@ -64,7 +63,7 @@ require_once( 'admin/send-approved-email.php' );
 require_once( 'admin/uploaded-files-function.php' );
 require_once( 'admin/user-profile/user-edit.php' );
 
-//frontend
+// Front end
 require_once( 'frontend/registration_login_form.php' );
 require_once( 'frontend/registration_form.php' );
 require_once( 'frontend/recovery_password_form.php' );
@@ -76,13 +75,14 @@ require_once( 'frontend/edit_post_page.php' );
 require_once( 'frontend/investor_post_page.php' );
 require_once( 'frontend/company_post_page.php' );
 
-//account
+// Account
 require_once( 'account/login-function.php' );
 require_once( 'account/register-function.php' );
 require_once( 'account/verification-function.php' );
 require_once( 'account/generate-key-function.php' );
 require_once( 'account/profile-function.php' );
 require_once( 'account/avatar-function.php' );
+require_once( 'account/card-files-function.php' );
 if(!is_admin()){
     require_once( 'account/create-post-page-functions/create_post_page_function.php' );
     require_once( 'account/create-post-page-functions/create_post_page_investor_function.php' );
@@ -94,6 +94,7 @@ require_once( 'account/edit-post-page-functions/update_post_page_function.php' )
 require_once( 'account/reset-user-data-function.php' );
 require_once( 'account/apply-function.php' );
 
+// Use the plugin templates for single card pages
 add_filter( 'single_template', 'override_single_template' );
 function override_single_template( $single_template ){
     global $post;
@@ -102,5 +103,4 @@ function override_single_template( $single_template ){
     if( file_exists( $file ) ) $single_template = $file;
 
     return $single_template;
-
 }

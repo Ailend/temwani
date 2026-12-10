@@ -1,6 +1,6 @@
 <?php
 
-//Meta Box Data Files
+// Files attached to a card
 add_action('add_meta_boxes', 'add_contact_form_meta_box');
 
 function add_contact_form_meta_box() {
@@ -37,14 +37,11 @@ function contact_form_meta_box($post) {
     echo '</div>';
 }
 
-
-
-
-//Meta Box Select User
+// User who can read the card after applying
 function user_list_metabox() {
     add_meta_box(
         'user_list_metabox',
-        __( 'Users Data', 'kvkoolitus'),
+        __( 'Users Data', 'temwani'),
         'user_list_metabox_callback',
         'investor_post_list',
         'normal',
@@ -52,7 +49,7 @@ function user_list_metabox() {
     );
     add_meta_box(
         'user_list_metabox',
-        __( 'Users Data', 'kvkoolitus'),
+        __( 'Users Data', 'temwani'),
         'user_list_metabox_callback',
         'company_post_list',
         'normal',
@@ -64,15 +61,10 @@ add_action( 'add_meta_boxes', 'user_list_metabox' );
 
 function user_list_metabox_callback( $post ) {
 
-    wp_nonce_field( 'user_list_metabox_nonce', 'user_list_nonce' ); ?>
+    wp_nonce_field( 'user_list_metabox_nonce', 'user_list_nonce' );
 
-    <?php
+    $user_data = get_post_meta( $post->ID, 'user_access', true );
 
-    $user_data   = get_post_meta( $post->ID, 'user_access', true );
-
-    ?>
-
-    <?php
     echo '<select class="users" name="user_list">';
         $admin_email = get_option('admin_email');
         $users = get_users();
@@ -94,30 +86,7 @@ function user_list_metabox_callback( $post ) {
         if ($selected_user) {
             echo '<span>' . esc_html($selected_user->display_name) . '</span>';
         }
-
-    ?>
-        <script type="text/javascript">
-
-            // select categories
-            let select = document.querySelector('.users');
-            let options = document.querySelectorAll('option')
-
-            options[0].setAttribute("name", "user_list")
-
-            select.addEventListener("change", () => {
-                for (let i = 0; i < options.length; i++) {
-                    options[i].removeAttribute("name")
-                }
-
-                for (let i = 0; i < options.length; i++) {
-                    if (select.value === options[i].value) {
-                        options[i].setAttribute("name", "user_list")
-                    }
-                }
-            })
-            console.log(options);
-        </script>
-<?php }
+}
 
 function user_list_save_meta( $post_id ) {
 
@@ -153,7 +122,7 @@ function temwani_save_card_fields($post_id, $source) {
     }
 }
 
-//Meta Box Card Details
+// Card details
 function card_details_metabox() {
     add_meta_box('card_details_metabox', 'Card Details', 'card_details_metabox_callback', array('investor_post_list', 'company_post_list'), 'normal', 'high');
 }
@@ -186,5 +155,3 @@ function card_details_save_meta($post_id) {
     temwani_save_card_fields($post_id, $_POST);
 }
 add_action('save_post', 'card_details_save_meta');
-
-
